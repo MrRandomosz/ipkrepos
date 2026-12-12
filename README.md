@@ -39,6 +39,7 @@ The workflow needs no personal access token: it uses the repository's built-in `
 | App | Version | Package ID | Download |
 |---|---:|---|---|
 | **KAIRO Anime** | 1.4.0 | com.kairo.anime.webos | [Download IPK](https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/ipks/com.kairo.anime.webos_1.4.0_all.ipk) |
+| **Anilife TV** | 0.1.4 | com.personal.anilife.webos20261212 | [Download IPK](https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/ipks/com.personal.anilife.webos20261212_0.1.4_all.ipk) |
 <!-- PACKAGES:END -->
 
 ## Troubleshooting
