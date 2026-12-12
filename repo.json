@@ -1,0 +1,29 @@
+{
+  "paging": {
+    "page": 1,
+    "count": 1,
+    "maxPage": 1,
+    "itemsTotal": 1
+  },
+  "packages": [
+    {
+      "id": "com.kairo.anime.webos",
+      "title": "KAIRO Anime",
+      "iconUri": "https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/icons/com.kairo.anime.webos.svg",
+      "manifest": {
+        "id": "com.kairo.anime.webos",
+        "version": "1.4.0",
+        "type": "web",
+        "title": "KAIRO Anime",
+        "appDescription": "KAIRO Anime - original anime discovery and streaming interface for LG webOS TV",
+        "iconUri": "https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/icons/com.kairo.anime.webos.svg",
+        "sourceUrl": "https://github.com/MrRandomosz/ipkrepos",
+        "rootRequired": false,
+        "ipkUrl": "https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/ipks/com.kairo.anime.webos_1.4.0_all.ipk",
+        "ipkHash": {
+          "sha256": "0e1500fadf4a040814e9f11fe17fba4a48dd9958e0bc2582f4545621feda5e78"
+        }
+      }
+    }
+  ]
+}
