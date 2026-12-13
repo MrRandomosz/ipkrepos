@@ -45,6 +45,7 @@ The updater indexes new IPKs that you commit to this repository. It does not gue
 | **CineNova** | 1.2.0 | com.cinenova.webos | [Download IPK](https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/ipks/CineNova_1.2.0_all.ipk) |
 | **KAIRO Anime** | 1.4.0 | com.kairo.anime.webos | [Download IPK](https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/ipks/com.kairo.anime.webos_1.4.0_all.ipk) |
 | **Anilife TV** | 0.1.4 | com.personal.anilife.webos20261212 | [Download IPK](https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/ipks/com.personal.anilife.webos20261212_0.1.4_all.ipk) |
+| **Flick** | 2.1.5 | com.sheeshcake.flicktv | [Download IPK](https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/ipks/Flick-2.1.5-webos.ipk) |
 <!-- PACKAGES:END -->
 
 ## Troubleshooting

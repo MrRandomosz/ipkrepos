@@ -1,9 +1,9 @@
 {
   "paging": {
     "page": 1,
-    "count": 3,
+    "count": 4,
     "maxPage": 1,
-    "itemsTotal": 3
+    "itemsTotal": 4
   },
   "packages": [
     {
@@ -60,6 +60,25 @@
         "ipkUrl": "https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/ipks/com.personal.anilife.webos20261212_0.1.4_all.ipk",
         "ipkHash": {
           "sha256": "e9506d35bbe9a01282587c790f5d85d6326a9042f0d1368bcc6404201e27102d"
+        }
+      }
+    },
+    {
+      "id": "com.sheeshcake.flicktv",
+      "title": "Flick",
+      "iconUri": "https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/icons/default-app.svg",
+      "manifest": {
+        "id": "com.sheeshcake.flicktv",
+        "version": "2.1.5",
+        "type": "web",
+        "title": "Flick",
+        "appDescription": "Flick streaming and TV companion for LG webOS TVs",
+        "iconUri": "https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/icons/default-app.svg",
+        "sourceUrl": "https://github.com/MrRandomosz/ipkrepos",
+        "rootRequired": false,
+        "ipkUrl": "https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/ipks/Flick-2.1.5-webos.ipk",
+        "ipkHash": {
+          "sha256": "f365f6d300924bbd4244264385ffce43302642d8e59bc78a269997250a7d03e1"
         }
       }
     }
