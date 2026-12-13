@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Generate Homebrew Channel-compatible feeds from IPKs in ipks/."""
+"""Generate Homebrew Channel-compatible feeds from the newest IPK per app ID."""
 from __future__ import annotations
+
 import hashlib
 import io
 import json
@@ -17,6 +18,40 @@ BRANCH = os.environ.get("REPO_BRANCH", "main")
 RAW = f"https://raw.githubusercontent.com/{OWNER_REPO}/{BRANCH}"
 DEFAULT_ICON = f"{RAW}/icons/default-app.svg"
 START, END = "<!-- PACKAGES:START -->", "<!-- PACKAGES:END -->"
+
+
+def version_key(version: str):
+    """Return a comparable key for common semantic and numeric package versions.
+
+    Stable releases sort after prereleases (for example, 1.2.0 > 1.2.0-rc.1).
+    Numeric segments are compared numerically, so 1.10.0 > 1.9.9.
+    """
+    value = str(version).strip()
+    match = re.fullmatch(
+        r"[vV]?(\d+(?:\.\d+)*)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?",
+        value,
+    )
+    if match:
+        release = [int(part) for part in match.group(1).split(".")]
+        while len(release) < 3:
+            release.append(0)
+        while len(release) > 3 and release[-1] == 0:
+            release.pop()
+        prerelease = match.group(2)
+        prerelease_key = tuple(
+            (0, int(part)) if part.isdigit() else (1, part.lower())
+            for part in (prerelease.split(".") if prerelease else [])
+            if part
+        )
+        return (1, tuple(release), 1 if prerelease is None else 0, prerelease_key)
+
+    # Fall back to a natural comparison for non-semantic version strings.
+    tokens = re.findall(r"\d+|[A-Za-z]+", value)
+    natural = tuple(
+        (1, int(token)) if token.isdigit() else (0, token.lower())
+        for token in tokens
+    )
+    return (0, natural or ((0, value.lower()),))
 
 
 def ar_members(blob: bytes):
@@ -88,22 +123,62 @@ def read_ipk(path: Path):
 
 
 def build_packages():
-    packages, seen = [], set()
+    """Build one feed entry per package ID, choosing its highest IPK version."""
     if not IPK_DIR.is_dir():
         raise SystemExit(f"Missing directory: {IPK_DIR}")
+
+    latest = {}
     for path in sorted(IPK_DIR.rglob("*.ipk")):
         blob, control, app = read_ipk(path)
         package_id = control.get("Package") or app["id"]
         version = control.get("Version") or app["version"]
-        if package_id in seen:
-            raise SystemExit(f"Duplicate package ID: {package_id}; remove old IPK versions from ipks/")
-        seen.add(package_id)
+        candidate = {
+            "path": path,
+            "blob": blob,
+            "control": control,
+            "app": app,
+            "version": version,
+            "version_key": version_key(version),
+        }
+        previous = latest.get(package_id)
 
+        if previous is None or candidate["version_key"] > previous["version_key"]:
+            latest[package_id] = candidate
+            if previous is not None:
+                print(
+                    f"{package_id}: selected {version}; "
+                    f"skipping older {previous['version']} ({previous['path'].name})"
+                )
+        elif candidate["version_key"] < previous["version_key"]:
+            print(
+                f"{package_id}: skipping older {version} ({path.name}); "
+                f"keeping {previous['version']}"
+            )
+        elif blob == previous["blob"]:
+            print(f"{package_id}: ignoring identical duplicate {version} ({path.name})")
+        else:
+            raise SystemExit(
+                f"Conflicting IPKs for {package_id} version {version}: "
+                f"{previous['path']} and {path}. Keep only one build for each "
+                "package ID/version pair."
+            )
+
+    packages = []
+    for package_id in sorted(latest):
+        item = latest[package_id]
+        control, app, path, blob = (
+            item["control"], item["app"], item["path"], item["blob"]
+        )
+        version = item["version"]
         title = app.get("title") or package_id
-        description = (control.get("Description") or app.get("appDescription") or "").splitlines()[0]
+        description = (
+            control.get("Description") or app.get("appDescription") or ""
+        ).splitlines()[0]
         icon_file = ROOT / "icons" / f"{package_id}.svg"
-        icon_uri = (f"{RAW}/icons/{quote(package_id, safe='')}.svg"
-                    if icon_file.is_file() else DEFAULT_ICON)
+        icon_uri = (
+            f"{RAW}/icons/{quote(package_id, safe='')}.svg"
+            if icon_file.is_file() else DEFAULT_ICON
+        )
         relative_ipk = path.relative_to(ROOT).as_posix()
         ipk_url = f"{RAW}/{quote(relative_ipk, safe='/')}"
         manifest = {
@@ -124,6 +199,8 @@ def build_packages():
             "iconUri": icon_uri,
             "manifest": manifest,
         })
+        print(f"Published {title} {version} from {relative_ipk}")
+
     return packages
 
 
@@ -134,13 +211,20 @@ def write_readme(packages):
     for package in packages:
         manifest = package["manifest"]
         url = manifest["ipkUrl"]
-        rows.append(f"| **{package['title']}** | {manifest['version']} | {package['id']} | [Download IPK]({url}) |")
+        rows.append(
+            f"| **{package['title']}** | {manifest['version']} | "
+            f"{package['id']} | [Download IPK]({url}) |"
+        )
     if not packages:
         rows.append("| _No IPKs uploaded yet_ | | | |")
     table = START + "\n" + "\n".join(rows) + "\n" + END
     if START in text and END in text:
-        text = re.sub(re.escape(START) + r".*?" + re.escape(END),
-                      lambda _: table, text, flags=re.S)
+        text = re.sub(
+            re.escape(START) + r".*?" + re.escape(END),
+            lambda _: table,
+            text,
+            flags=re.S,
+        )
     else:
         text = text.rstrip() + "\n\n" + table + "\n"
     path.write_text(text, encoding="utf-8")
@@ -167,11 +251,14 @@ def main():
 
     checked = json.loads((ROOT / "repo.json").read_text(encoding="utf-8"))
     assert checked["paging"]["itemsTotal"] == len(checked["packages"])
+    seen = set()
     for item in checked["packages"]:
         manifest = item["manifest"]
+        assert item["id"] not in seen, f"Duplicate feed package ID: {item['id']}"
+        seen.add(item["id"])
         assert manifest["ipkUrl"].startswith("https://raw.githubusercontent.com/")
         assert re.fullmatch(r"[0-9a-f]{64}", manifest["ipkHash"]["sha256"])
-    print(f"Generated Homebrew feed with {len(packages)} package(s)")
+    print(f"Generated Homebrew feed with {len(packages)} latest package(s)")
 
 
 if __name__ == "__main__":
