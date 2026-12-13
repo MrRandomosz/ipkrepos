@@ -1,11 +1,30 @@
 {
   "paging": {
     "page": 1,
-    "count": 2,
+    "count": 3,
     "maxPage": 1,
-    "itemsTotal": 2
+    "itemsTotal": 3
   },
   "packages": [
+    {
+      "id": "com.cinenova.webos",
+      "title": "CineNova",
+      "iconUri": "https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/icons/default-app.svg",
+      "manifest": {
+        "id": "com.cinenova.webos",
+        "version": "1.0.0",
+        "type": "web",
+        "title": "CineNova",
+        "appDescription": "A remote-first movie and personal media library for LG webOS TVs.",
+        "iconUri": "https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/icons/default-app.svg",
+        "sourceUrl": "https://github.com/MrRandomosz/ipkrepos",
+        "rootRequired": false,
+        "ipkUrl": "https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/ipks/CineNova_1.0.0_all.ipk",
+        "ipkHash": {
+          "sha256": "23cd38c53783a34bcc0322e92248477b7d5816f990c5a504384f2270834e810a"
+        }
+      }
+    },
     {
       "id": "com.kairo.anime.webos",
       "title": "KAIRO Anime",
