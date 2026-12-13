@@ -12,16 +12,16 @@
       "iconUri": "https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/icons/default-app.svg",
       "manifest": {
         "id": "com.cinenova.webos",
-        "version": "1.0.1",
+        "version": "1.0.2",
         "type": "web",
         "title": "CineNova",
         "appDescription": "A remote-first movie and personal media library for LG webOS TVs.",
         "iconUri": "https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/icons/default-app.svg",
         "sourceUrl": "https://github.com/MrRandomosz/ipkrepos",
         "rootRequired": false,
-        "ipkUrl": "https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/ipks/CineNova_1.0.1_all.ipk",
+        "ipkUrl": "https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/ipks/CineNova_1.0.2_all.ipk",
         "ipkHash": {
-          "sha256": "f582be566ad9b665d154509829e81bd786cb8d747f6839bcb505de058c20e8c6"
+          "sha256": "531e2585deebb859bd1cb1dcfc936b97a4fb464ddc0576620580487db02aaafd"
         }
       }
     },
