@@ -1,9 +1,9 @@
 {
   "paging": {
     "page": 1,
-    "count": 4,
+    "count": 5,
     "maxPage": 1,
-    "itemsTotal": 4
+    "itemsTotal": 5
   },
   "packages": [
     {
@@ -79,6 +79,25 @@
         "ipkUrl": "https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/ipks/Flick-2.1.5-webos.ipk",
         "ipkHash": {
           "sha256": "f365f6d300924bbd4244264385ffce43302642d8e59bc78a269997250a7d03e1"
+        }
+      }
+    },
+    {
+      "id": "tld.my.simplelauncher",
+      "title": "Simple launcher",
+      "iconUri": "https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/icons/default-app.svg",
+      "manifest": {
+        "id": "tld.my.simplelauncher",
+        "version": "2.4.0",
+        "type": "native",
+        "title": "Simple launcher",
+        "appDescription": "This is a webOS application.",
+        "iconUri": "https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/icons/default-app.svg",
+        "sourceUrl": "https://github.com/MrRandomosz/ipkrepos",
+        "rootRequired": false,
+        "ipkUrl": "https://raw.githubusercontent.com/MrRandomosz/ipkrepos/main/ipks/tld.my.simplelauncher_2.4.0_arm.ipk",
+        "ipkHash": {
+          "sha256": "bb846263f992c25bc6137282186cda56fefb6f2b2b5a0fa9208ee1573354489a"
         }
       }
     }
